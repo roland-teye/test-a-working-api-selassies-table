@@ -1,0 +1,54 @@
+# Selassie's Table: Reservation API Tests
+
+Automated tests for the Selassie's Table reservation API (v2), written with REST Assured and JUnit.
+
+The suite checks that the API keeps the promises the restaurant relies on, above all:
+
+- a repeated booking request never creates a duplicate reservation
+- a table that is already taken for a slot is refused
+
+The tests call the API over HTTP, the same way the booking app does. They do not use or change its
+source code, which lives in a separate repository.
+
+## Endpoints in scope
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/v2/reservations` | Reserve a table |
+| GET | `/api/v2/reservations` | List reservations |
+| GET | `/api/v2/reservations/{id}` | Get one reservation |
+| POST | `/api/v2/reservations/{id}/cancellation` | Cancel a reservation |
+| GET | `/api/v2/reservations/{id}/history` | See every change to a reservation |
+| GET | `/api/v2/availability` | Find free tables |
+
+## Requirements
+
+- JDK 21
+- Maven 3.9 or later
+- The reservation API running on `http://localhost:8080`
+
+## Running the tests
+
+1. Start the API from its own repository:
+
+   ```bash
+   mvn spring-boot:run
+   ```
+
+2. In a second terminal, run the tests from this repository:
+
+   ```bash
+   mvn clean test
+   ```
+
+The build fails if any test fails.
+
+## Tools
+
+| Tool | Used for |
+| --- | --- |
+| REST Assured | Sending requests and checking responses |
+| JUnit | Finding and running the tests |
+| Maven | Managing dependencies and running the build |
+
+All versions are pinned in `pom.xml`.
