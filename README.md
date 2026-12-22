@@ -1,14 +1,13 @@
 # Selassie's Table: Reservation API Tests
 
-Automated tests for the Selassie's Table reservation API (v2), written with REST Assured and JUnit.
+Automated tests for the Selassie's Table reservation API, written with REST Assured and JUnit.
 
 The suite checks that the API keeps the promises the restaurant relies on, above all:
 
 - a repeated booking request never creates a duplicate reservation
 - a table that is already taken for a slot is refused
 
-The tests call the API over HTTP, the same way the booking app does. They do not use or change its
-source code, which lives in a separate repository.
+The tests call the API over HTTP, the same way the booking app does.
 
 ## Endpoints in scope
 
@@ -20,6 +19,13 @@ source code, which lives in a separate repository.
 | POST | `/api/v2/reservations/{id}/cancellation` | Cancel a reservation |
 | GET | `/api/v2/reservations/{id}/history` | See every change to a reservation |
 | GET | `/api/v2/availability` | Find free tables |
+| PUT | `/api/reservations/{id}` (v1) | Change a reservation, checked through v2 |
+| DELETE | `/api/reservations/{id}` (v1) | Delete a reservation, checked through v2 |
+
+v2 has no PUT or DELETE. Both versions share one reservation book, so these tests check that a v1
+change shows correctly in v2.
+
+See the [test plan](docs/TEST-PLAN.md) for every test case.
 
 ## Requirements
 
