@@ -49,6 +49,16 @@ See the [test plan](docs/TEST-PLAN.md) for every test case.
 
 The build fails if any test fails.
 
+## Running the Postman collection
+
+With the API running and Node.js installed:
+
+```bash
+npx newman@6.2.3 run postman/selassies-table.postman_collection.json
+```
+
+To test another address, add `--env-var "baseUrl=http://host:port"`.
+
 ## Tools
 
 | Tool | Used for |
@@ -56,5 +66,6 @@ The build fails if any test fails.
 | REST Assured | Sending requests and checking responses |
 | JUnit | Finding and running the tests |
 | Maven | Managing dependencies and running the build |
+| Postman and Newman | Exploring the API and quick checks from the command line |
 
 All versions are pinned in `pom.xml`.
