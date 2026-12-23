@@ -341,6 +341,143 @@
           "response": []
         },
         {
+          "name": "TC-AVAIL-04 Booked table is not offered",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test(\"the booked table is left out\", () => {",
+                  "    const ids = pm.response.json().map(t => t.tableId);",
+                  "    pm.expect(ids).to.eql([2, 4]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/availability?date={{bookingDate}}&time=20:00&partySize=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "{{bookingDate}}"
+                },
+                {
+                  "key": "time",
+                  "value": "20:00"
+                },
+                {
+                  "key": "partySize",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-PUT-01 Move the reservation (v1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test(\"same reservation, moved to 14:00\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.id).to.eql(Number(pm.collectionVariables.get(\"reservationId\")));",
+                  "    pm.expect(body.time).to.eql(\"14:00:00\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/{{reservationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "{{reservationId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tableId\": 3,\n  \"date\": \"{{bookingDate}}\",\n  \"time\": \"14:00\",\n  \"partySize\": 3,\n  \"guestName\": \"Yaa Boateng\",\n  \"phone\": \"0209988776\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-PUT-01 v2 shows the move",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test(\"v2 shows the new time and end time\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.time).to.eql(\"14:00:00\");",
+                  "    pm.expect(body.endsAt).to.eql(`${pm.collectionVariables.get(\"bookingDate\")}T16:00:00`);",
+                  "    pm.expect(body.status).to.eql(\"CONFIRMED\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/reservations/{{reservationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "reservations",
+                "{{reservationId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "TC-CANCEL-01 Cancel the reservation",
           "event": [
             {
@@ -373,6 +510,130 @@
                 "reservations",
                 "{{reservationId}}",
                 "cancellation"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-CANCEL-03 Book the table again",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 201\", () => pm.response.to.have.status(201));",
+                  "",
+                  "pm.test(\"a new reservation is created\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.id).to.not.eql(Number(pm.collectionVariables.get(\"reservationId\")));",
+                  "    pm.expect(body.status).to.eql(\"CONFIRMED\");",
+                  "});",
+                  "",
+                  "// The requests that follow use the new reservation",
+                  "pm.collectionVariables.set(\"reservationId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/reservations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "reservations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tableId\": 3,\n  \"date\": \"{{bookingDate}}\",\n  \"time\": \"19:30\",\n  \"partySize\": 3,\n  \"guestName\": \"Yaa Boateng\",\n  \"phone\": \"0209988776\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-DEL-01 Delete the reservation (v1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 204\", () => pm.response.to.have.status(204));",
+                  "",
+                  "pm.test(\"body is empty\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/{{reservationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "{{reservationId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-DEL-01 v2 still keeps it as cancelled",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test(\"reservation is CANCELLED, not removed\", () => {",
+                  "    pm.expect(pm.response.json().status).to.eql(\"CANCELLED\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/reservations/{{reservationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "reservations",
+                "{{reservationId}}"
               ]
             }
           },
@@ -417,6 +678,167 @@
                 "reservations",
                 "999999999"
               ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-INPUT-03 Party size above the maximum",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "",
+                  "pm.test(\"error body names partySize\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.include.keys(\"timestamp\", \"status\", \"error\", \"message\", \"fields\");",
+                  "    pm.expect(body.status).to.eql(400);",
+                  "    pm.expect(body.fields).to.have.property(\"partySize\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/reservations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "reservations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tableId\": 3,\n  \"date\": \"{{bookingDate}}\",\n  \"time\": \"19:30\",\n  \"partySize\": 21,\n  \"guestName\": \"Yaa Boateng\",\n  \"phone\": \"0209988776\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-INPUT-09 No idempotency key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "",
+                  "pm.test(\"error body names Idempotency-Key\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.include.keys(\"timestamp\", \"status\", \"error\", \"message\", \"fields\");",
+                  "    pm.expect(body.status).to.eql(400);",
+                  "    pm.expect(body.fields).to.have.property(\"Idempotency-Key\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/reservations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "reservations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tableId\": 3,\n  \"date\": \"{{bookingDate}}\",\n  \"time\": \"19:30\",\n  \"partySize\": 3,\n  \"guestName\": \"Yaa Boateng\",\n  \"phone\": \"0209988776\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-RULE-01 Unknown table",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "",
+                  "pm.test(\"error body names tableId\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.include.keys(\"timestamp\", \"status\", \"error\", \"message\", \"fields\");",
+                  "    pm.expect(body.status).to.eql(422);",
+                  "    pm.expect(body.fields).to.have.property(\"tableId\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/reservations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "reservations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tableId\": 9999,\n  \"date\": \"{{bookingDate}}\",\n  \"time\": \"19:30\",\n  \"partySize\": 3,\n  \"guestName\": \"Yaa Boateng\",\n  \"phone\": \"0209988776\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "response": []
