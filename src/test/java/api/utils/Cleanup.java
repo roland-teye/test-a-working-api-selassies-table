@@ -1,11 +1,11 @@
 package api.utils;
 
-import static io.restassured.RestAssured.given;
+import java.time.LocalDate;
+import java.util.List;
 
 import api.specs.Endpoints;
 import api.specs.RequestSpecs;
-import java.time.LocalDate;
-import java.util.List;
+import static io.restassured.RestAssured.given;
 
 public final class Cleanup {
 
@@ -24,13 +24,7 @@ public final class Cleanup {
                 .extract().jsonPath().getList("id", Integer.class);
 
         for (Integer id : ids) {
-            given()
-                .spec(RequestSpecs.json())
-                .pathParam("id", id)
-            .when()
-                .post(Endpoints.CANCELLATION)
-            .then()
-                .statusCode(200);
+            ReservationSteps.cancel(id);
         }
     }
 }

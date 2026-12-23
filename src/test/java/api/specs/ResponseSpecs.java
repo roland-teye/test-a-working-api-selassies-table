@@ -7,6 +7,7 @@ import static org.hamcrest.Matchers.notNullValue;
 
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
+import io.restassured.response.Response;
 import io.restassured.specification.ResponseSpecification;
 
 public final class ResponseSpecs {
@@ -43,5 +44,14 @@ public final class ResponseSpecs {
             case 422 -> "Unprocessable Content";
             default -> throw new IllegalArgumentException("Not a documented error status: " + status);
         };
+    }
+
+    public static ResponseSpecification replayOf(Response first) {
+        return new ResponseSpecBuilder()
+                .expectStatusCode(201)
+                .expectHeader("Idempotent-Replayed", "true")
+                .expectHeader("Location", first.header("Location"))
+                .expectBody("$", equalTo(first.jsonPath().getMap("$")))
+                .build();
     }
 }
