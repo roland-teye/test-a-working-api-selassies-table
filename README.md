@@ -49,6 +49,12 @@ See the [test plan](docs/TEST-PLAN.md) for every test case.
 
 The build fails if any test fails.
 
+To test an API at another address, set `API_BASE_URL`:
+
+```bash
+API_BASE_URL=http://host:port mvn clean test
+```
+
 ## Running the Postman collection
 
 With the API running and Node.js installed:
