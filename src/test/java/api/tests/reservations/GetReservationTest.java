@@ -1,8 +1,6 @@
 package api.tests.reservations;
 
 import static org.hamcrest.Matchers.anEmptyMap;
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.notNullValue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -10,8 +8,9 @@ import org.junit.jupiter.api.Test;
 import api.base.BaseTest;
 import api.specs.Endpoints;
 import api.specs.RequestSpecs;
+import api.specs.ResponseSpecs;
+
 import static io.restassured.RestAssured.given;
-import io.restassured.http.ContentType;
 
 @Tag("get")
 @DisplayName("Get a reservation")
@@ -26,12 +25,7 @@ class GetReservationTest extends BaseTest {
         .when()
             .get(Endpoints.RESERVATION)
         .then()
-            .statusCode(404)
-            .contentType(ContentType.JSON)
-            .body("timestamp", notNullValue())
-            .body("status", equalTo(404))
-            .body("error", equalTo("Not Found"))
-            .body("message", notNullValue())
+            .spec(ResponseSpecs.error(404))
             .body("fields", anEmptyMap());
     }
 
@@ -44,12 +38,6 @@ class GetReservationTest extends BaseTest {
         .when()
             .get(Endpoints.RESERVATION)
         .then()
-            .statusCode(400)
-            .contentType(ContentType.JSON)
-            .body("timestamp", notNullValue())
-            .body("status", equalTo(400))
-            .body("error", equalTo("Bad Request"))
-            .body("message", notNullValue())
-            .body("fields.id", notNullValue());
+            .spec(ResponseSpecs.fieldError(400, "id"));
     }
 }
