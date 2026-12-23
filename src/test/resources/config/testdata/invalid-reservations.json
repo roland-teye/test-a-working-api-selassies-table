@@ -1,0 +1,15 @@
+[
+  {"id": "TC-INPUT-02", "scenario": "party size below the minimum", "change": {"partySize": 0}, "status": 400, "field": "partySize"},
+  {"id": "TC-INPUT-03", "scenario": "party size above the maximum", "change": {"partySize": 21}, "status": 400, "field": "partySize"},
+  {"id": "TC-INPUT-04", "scenario": "blank guest name", "change": {"guestName": "   "}, "status": 400, "field": "guestName"},
+  {"id": "TC-INPUT-05", "scenario": "guest name of 101 characters",
+   "change": {"guestName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},
+   "status": 400, "field": "guestName"},
+  {"id": "TC-INPUT-06", "scenario": "invalid phone number", "change": {"phone": "12345"}, "status": 400, "field": "phone"},
+  {"id": "TC-RULE-01", "scenario": "unknown table", "change": {"tableId": 9999}, "status": 422, "field": "tableId"},
+  {"id": "TC-RULE-02", "scenario": "party one larger than the table", "change": {"partySize": 5}, "status": 422, "field": "partySize"},
+  {"id": "TC-RULE-03", "scenario": "valid party size that no table fits", "change": {"partySize": 20}, "status": 422, "field": "partySize"},
+  {"id": "TC-RULE-04", "scenario": "date in the past", "change": {"date": "2020-01-01"}, "status": 422, "field": "date"},
+  {"id": "TC-RULE-05", "scenario": "one minute before first seating", "change": {"time": "11:59"}, "status": 422, "field": "time"},
+  {"id": "TC-RULE-06", "scenario": "one minute after last seating", "change": {"time": "23:31"}, "status": 422, "field": "time"}
+]
