@@ -10,6 +10,12 @@ on:
       api_ref:
         description: Branch, tag or commit of the API to test
         default: main
+  workflow_call: # lets the API's own pipeline run this suite
+    inputs:
+      api_ref:
+        description: Branch, tag or commit of the API to test
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -23,6 +29,10 @@ jobs:
     steps:
       - name: Get the test suite
         uses: actions/checkout@v7
+        with:
+          # Named in full because, when the API's pipeline calls this workflow, the default is the API's repository
+          repository: roland-teye/test-a-working-api-selassies-table
+          ref: ${{ github.repository == 'roland-teye/test-a-working-api-selassies-table' && github.sha || 'main' }}
 
       - name: Create the results folder
         run: mkdir -p target/allure-results
