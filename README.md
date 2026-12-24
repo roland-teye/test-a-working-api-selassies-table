@@ -1,4 +1,5 @@
 # Selassie's Table: Reservation API Tests
+![API tests](https://github.com/roland-teye/test-a-working-api-selassies-table/actions/workflows/api-tests.yml/badge.svg)
 
 Automated tests for the Selassie's Table reservation API, written with REST Assured and JUnit.
 
@@ -95,5 +96,6 @@ To test another branch, tag or commit of the API, put `API_REF=branch-name` in f
 | Postman and Newman | Exploring the API and quick checks from the command line |
 | Allure | Readable test report |
 | Docker | Running the API and the tests together on any machine |
+| GitHub Actions | Running the suite on every push and publishing the report |
 
-All versions are pinned in `pom.xml`.
+Package versions are pinned in `pom.xml`.
