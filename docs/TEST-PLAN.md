@@ -268,10 +268,13 @@ Restarting the API clears all its data.
  
 A test is never changed just to make it pass. If the API breaks its contract, the failure is logged as a
 defect.
- 
 
+## 10. Findings
+| ID | Details | Solution |
+| --- | --- | --- |
+| F-01 | v1 `POST` and `PUT` do not check for table conflicts, so v1 can still double-book a table. The API's own documentation lists this as a known limitation. | The conflict guarantee covers v2 bookings only. The risk stays until the booking app stops using v1. |
  
-## 12. Deliverables
+## 11. Deliverables
  
 - This plan
 - Postman collection
