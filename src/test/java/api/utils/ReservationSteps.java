@@ -28,13 +28,14 @@ public final class ReservationSteps {
                 .extract().response();
     }
 
-    public static void cancel(int id) {
-        given()
-            .spec(RequestSpecs.json())
-            .pathParam("id", id)
-        .when()
-            .post(Endpoints.CANCELLATION)
-        .then()
-            .statusCode(200);
+    public static Response cancel(int id) {
+        return given()
+                .spec(RequestSpecs.json())
+                .pathParam("id", id)
+            .when()
+                .post(Endpoints.CANCELLATION)
+            .then()
+                .statusCode(200)
+                .extract().response();
     }
 }
