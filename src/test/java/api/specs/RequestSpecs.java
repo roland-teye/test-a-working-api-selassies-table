@@ -1,10 +1,12 @@
 package api.specs;
 
+import java.util.UUID;
+
 import api.utils.Config;
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
-import java.util.UUID;
 
 public final class RequestSpecs {
 
@@ -14,7 +16,7 @@ public final class RequestSpecs {
         return new RequestSpecBuilder()
                 .setBaseUri(Config.baseUrl())
                 .setContentType(ContentType.JSON)
-                .setAccept(ContentType.JSON)
+                .setAccept(ContentType.JSON).addFilter(new AllureRestAssured())
                 .build();
     }
 

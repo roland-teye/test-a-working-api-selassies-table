@@ -24,11 +24,14 @@ import api.specs.ResponseSpecs;
 import api.utils.ReservationBook;
 import api.utils.ReservationSteps;
 import api.utils.Simultaneous;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import static io.restassured.RestAssured.given;
 import io.restassured.response.Response;
 
 @Tag("critical")
 @DisplayName("Retry safety")
+@Severity(SeverityLevel.BLOCKER)
 class RetrySafetyTest extends BaseTest {
 
     private final String key = UUID.randomUUID().toString();

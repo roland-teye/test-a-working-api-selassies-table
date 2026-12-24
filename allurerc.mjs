@@ -1,0 +1,12 @@
+export default {
+  name: "Selassie's Table: reservation API tests",
+  output: "target/allure-report",
+  plugins: {
+    awesome: {
+      options: {
+        singleFile: true,
+        reportLanguage: "en",
+      },
+    },
+  },
+};

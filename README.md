@@ -65,6 +65,16 @@ npx newman@6.2.3 run postman/selassies-table.postman_collection.json
 
 To test another address, add `--env-var "baseUrl=http://host:port"`.
 
+## Viewing the report
+
+With Node.js 22.18 or later installed, run this after the tests, even if some failed:
+
+```bash
+npx allure@3.34.1 generate target/allure-results
+```
+
+Then open `target/allure-report/index.html`.
+
 ## Tools
 
 | Tool | Used for |
@@ -73,5 +83,6 @@ To test another address, add `--env-var "baseUrl=http://host:port"`.
 | JUnit | Finding and running the tests |
 | Maven | Managing dependencies and running the build |
 | Postman and Newman | Exploring the API and quick checks from the command line |
+| Allure | Readable test report |
 
 All versions are pinned in `pom.xml`.
