@@ -9,5 +9,6 @@ RUN mvn -B -q dependency:go-offline
 
 COPY src src
 
-# Clear old results first, so two runs never mix in one report.
-CMD ["sh", "-c", "rm -rf target/allure-results/* && mvn -B test"]
+# Clear old results first, so two runs never mix in one report. Afterwards, let other users
+# read the new ones, and still exit with the tests' own result.
+CMD ["sh", "-c", "rm -rf target/allure-results/* && mvn -B test; result=$?; chmod -R a+rX target/allure-results; exit $result"]
