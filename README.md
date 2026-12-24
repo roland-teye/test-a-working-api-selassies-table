@@ -26,7 +26,11 @@ The tests call the API over HTTP, the same way the booking app does.
 v2 has no PUT or DELETE. Both versions share one reservation book, so these tests check that a v1
 change shows correctly in v2.
 
-See the [test plan](docs/TEST-PLAN.md) for every test case.
+## Documents
+
+- [Test plan](docs/TEST-PLAN.md): every test case and its expected result
+- [Test note and rationale](docs/TEST-NOTE.md): what is and is not covered, and why
+- [Sample Allure report](docs/sample-allure-report.html): download it and open it in a browser
 
 ## Requirements
 
