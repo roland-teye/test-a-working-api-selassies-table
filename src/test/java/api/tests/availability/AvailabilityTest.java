@@ -18,6 +18,7 @@ import api.specs.Endpoints;
 import api.specs.RequestSpecs;
 import api.specs.ResponseSpecs;
 import api.utils.ReservationSteps;
+import static api.utils.Schemas.matchesListSchema;
 import static io.restassured.RestAssured.given;
 import io.restassured.http.ContentType;
 
@@ -36,6 +37,7 @@ class AvailabilityTest extends BaseTest {
         .then()
             .statusCode(200)
             .contentType(ContentType.JSON)
+            .body(matchesListSchema("available-table"))
             .body("tableId", contains(2, 3, 4))
             .body("label", contains("T2", "T3", "T4"))
             .body("seats", contains(4, 4, 6))

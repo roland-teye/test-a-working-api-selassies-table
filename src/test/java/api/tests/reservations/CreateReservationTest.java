@@ -1,21 +1,23 @@
 package api.tests.reservations;
 
-import static io.restassured.RestAssured.given;
+import java.util.Map;
+
 import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.nullValue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
 import api.base.BaseTest;
 import api.models.ReservationRequest;
 import api.specs.Endpoints;
 import api.specs.RequestSpecs;
+import static api.utils.Schemas.matchesSchema;
+import static io.restassured.RestAssured.given;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import java.util.Map;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 
 @Tag("create")
 @DisplayName("Create a reservation")
@@ -36,6 +38,7 @@ class CreateReservationTest extends BaseTest {
             .contentType(ContentType.JSON)
             .header("Location", response -> endsWith("/api/v2/reservations/" + response.path("id")))
             .header("Idempotent-Replayed", nullValue())
+            .body(matchesSchema("reservation"))
             .body("id", notNullValue())
             .body("tableId", equalTo(request.tableId()))
             .body("date", equalTo(request.date()))

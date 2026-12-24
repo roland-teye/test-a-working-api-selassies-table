@@ -1,10 +1,15 @@
 package api.tests.reservations;
 
-import static io.restassured.RestAssured.given;
+import java.util.HashMap;
+import java.util.Map;
+
 import static org.hamcrest.Matchers.anEmptyMap;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.not;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
 import api.base.BaseTest;
 import api.models.ReservationRequest;
@@ -12,13 +17,10 @@ import api.specs.Endpoints;
 import api.specs.RequestSpecs;
 import api.specs.ResponseSpecs;
 import api.utils.ReservationSteps;
+import static api.utils.Schemas.matchesSchema;
+import static io.restassured.RestAssured.given;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import java.util.HashMap;
-import java.util.Map;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 
 @Tag("cancel")
 @DisplayName("Cancel a reservation")
@@ -40,6 +42,7 @@ class CancelReservationTest extends BaseTest {
         .then()
             .statusCode(200)
             .contentType(ContentType.JSON)
+            .body(matchesSchema("reservation"))
             .body("$", equalTo(expected));
     }
 

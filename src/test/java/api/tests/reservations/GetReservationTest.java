@@ -1,22 +1,23 @@
 package api.tests.reservations;
 
-import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.equalTo;
+import java.util.Map;
+
 import static org.hamcrest.Matchers.anEmptyMap;
+import static org.hamcrest.Matchers.equalTo;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import api.models.ReservationRequest;
-import api.utils.ReservationSteps;
 import api.base.BaseTest;
+import api.models.ReservationRequest;
 import api.specs.Endpoints;
 import api.specs.RequestSpecs;
 import api.specs.ResponseSpecs;
-
+import api.utils.ReservationSteps;
+import static api.utils.Schemas.matchesSchema;
+import static io.restassured.RestAssured.given;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import java.util.Map;
 
 @Tag("get")
 @DisplayName("Get a reservation")
@@ -37,6 +38,7 @@ class GetReservationTest extends BaseTest {
         .then()
             .statusCode(200)
             .contentType(ContentType.JSON)
+            .body(matchesSchema("reservation"))
             .body("$", equalTo(createdBody));
     }
 

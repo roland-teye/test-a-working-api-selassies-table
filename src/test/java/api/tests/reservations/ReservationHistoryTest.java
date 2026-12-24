@@ -16,6 +16,7 @@ import api.specs.Endpoints;
 import api.specs.RequestSpecs;
 import api.specs.ResponseSpecs;
 import api.utils.ReservationSteps;
+import static api.utils.Schemas.matchesListSchema;
 import static io.restassured.RestAssured.given;
 import io.restassured.http.ContentType;
 
@@ -57,6 +58,7 @@ class ReservationHistoryTest extends BaseTest {
         .then()
             .statusCode(200)
             .contentType(ContentType.JSON)
+            .body(matchesListSchema("history-entry"))
             .body("type", contains("CREATED", "CANCELLED"))
             .body("channel", contains("API_V2", "API_V2"));
     }

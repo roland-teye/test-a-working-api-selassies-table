@@ -3,8 +3,8 @@ package api.specs;
 import static org.hamcrest.Matchers.aMapWithSize;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasKey;
-import static org.hamcrest.Matchers.notNullValue;
 
+import static api.utils.Schemas.matchesSchema;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -19,11 +19,9 @@ public final class ResponseSpecs {
         return new ResponseSpecBuilder()
                 .expectStatusCode(status)
                 .expectContentType(ContentType.JSON)
-                .expectBody("timestamp", notNullValue())
+                .expectBody(matchesSchema(status == 409 ? "conflict-error" : "error"))
                 .expectBody("status", equalTo(status))
                 .expectBody("error", equalTo(reason(status)))
-                .expectBody("message", notNullValue())
-                .expectBody("fields", notNullValue())
                 .build();
     }
 

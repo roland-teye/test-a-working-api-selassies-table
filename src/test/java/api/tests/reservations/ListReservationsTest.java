@@ -1,21 +1,21 @@
 package api.tests.reservations;
 
-import static org.hamcrest.Matchers.hasSize;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.hasSize;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
-import api.models.ReservationRequest;
-import api.utils.ReservationSteps;
 import api.base.BaseTest;
+import api.models.ReservationRequest;
 import api.specs.Endpoints;
 import api.specs.RequestSpecs;
 import api.specs.ResponseSpecs;
-
+import api.utils.ReservationSteps;
+import static api.utils.Schemas.matchesListSchema;
 import static io.restassured.RestAssured.given;
 import io.restassured.http.ContentType;
 
@@ -38,6 +38,7 @@ class ListReservationsTest extends BaseTest {
         .then()
             .statusCode(200)
             .contentType(ContentType.JSON)
+            .body(matchesListSchema("reservation"))
             .body("id", contains(earlier, later))
             .body("date", everyItem(equalTo(date.toString())));
     }

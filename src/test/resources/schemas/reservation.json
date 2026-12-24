@@ -1,0 +1,17 @@
+{
+  "title": "A reservation",
+  "type": "object",
+  "required": ["id", "tableId", "date", "time", "endsAt", "partySize", "guestName", "phone", "status", "createdAt"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "tableId": {"type": "integer", "minimum": 1},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "time": {"type": "string", "pattern": "^\\d{2}:\\d{2}:\\d{2}$"},
+    "endsAt": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"},
+    "partySize": {"type": "integer", "minimum": 1},
+    "guestName": {"type": "string", "minLength": 1},
+    "phone": {"type": "string", "minLength": 1},
+    "status": {"enum": ["CONFIRMED", "CANCELLED"]},
+    "createdAt": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"}
+  }
+}
