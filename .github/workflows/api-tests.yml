@@ -1,0 +1,53 @@
+name: API tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 18 * * *" # every day at 18:00 UTC, to catch changes in the API's repository
+  workflow_dispatch:
+    inputs:
+      api_ref:
+        description: Branch, tag or commit of the API to test
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test the reservation API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Get the test suite
+        uses: actions/checkout@v7
+
+      - name: Create the results folder
+        run: mkdir -p target/allure-results
+
+      - name: Start the API and run the tests
+        env:
+          API_REF: ${{ inputs.api_ref || 'main' }}
+        run: docker compose -f docker/docker-compose.yml up --build --exit-code-from tests
+
+      - name: Install Node.js
+        if: ${{ !cancelled() }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build the Allure report
+        if: ${{ !cancelled() }}
+        run: |
+          npx --yes allure@3.34.1 generate target/allure-results
+          mv target/allure-report/index.html target/allure-report.html
+
+      - name: Publish the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          path: target/allure-report.html
+          archive: false
+          if-no-files-found: error
