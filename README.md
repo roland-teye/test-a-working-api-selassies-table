@@ -75,6 +75,16 @@ npx allure@3.34.1 generate target/allure-results
 
 Then open `target/allure-report/index.html`.
 
+## Running everything in Docker
+
+With only Docker installed, this builds the API from its repository, starts it and runs the tests:
+
+```bash
+docker compose -f docker/docker-compose.yml up --build --exit-code-from tests
+```
+
+To test another branch, tag or commit of the API, put `API_REF=branch-name` in front.
+
 ## Tools
 
 | Tool | Used for |
@@ -84,5 +94,6 @@ Then open `target/allure-report/index.html`.
 | Maven | Managing dependencies and running the build |
 | Postman and Newman | Exploring the API and quick checks from the command line |
 | Allure | Readable test report |
+| Docker | Running the API and the tests together on any machine |
 
 All versions are pinned in `pom.xml`.
