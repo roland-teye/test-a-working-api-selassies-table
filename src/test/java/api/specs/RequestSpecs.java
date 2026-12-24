@@ -16,7 +16,8 @@ public final class RequestSpecs {
         return new RequestSpecBuilder()
                 .setBaseUri(Config.baseUrl())
                 .setContentType(ContentType.JSON)
-                .setAccept(ContentType.JSON).addFilter(new AllureRestAssured())
+                .setAccept(ContentType.JSON)
+                .addFilter(new AllureRestAssured())
                 .build();
     }
 

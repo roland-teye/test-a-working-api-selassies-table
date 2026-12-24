@@ -61,6 +61,7 @@ class TableConflictTest extends BaseTest {
     })
     @DisplayName("A booking that overlaps by one minute is refused")
     void refusesAnOverlapOfOneMinute(String id, String scenario, String time) {
+        ReservationRequest request = ReservationRequest.on(date).withTime(time);
         int existing = ReservationSteps.create(ReservationRequest.on(date)).path("id");
 
         given()
@@ -69,7 +70,12 @@ class TableConflictTest extends BaseTest {
         .when()
             .post(Endpoints.RESERVATIONS)
         .then()
-            .spec(ResponseSpecs.error(409));
+            .spec(ResponseSpecs.error(409))
+            .body("fields", anEmptyMap())
+            .body("details.tableId", equalTo(request.tableId()))
+            .body("details.date", equalTo(request.date()))
+            .body("details.time", equalTo(request.time()))
+            .body("details.partySize", equalTo(request.partySize()));
 
         assertThat("only the first reservation is stored", ReservationBook.idsOn(date), contains(existing));
     }
