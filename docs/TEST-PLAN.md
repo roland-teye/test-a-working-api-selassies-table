@@ -185,7 +185,7 @@ uses its own future date in place of 2030-12-24. The expected results are otherw
 | TC-GET-01 | Existing reservation | Positive | Booking exists | Its id | **200**; every field matches the create response |
 | TC-GET-02 | Cancelled reservation is kept | Positive | Booking was cancelled | Its id | **200**; `status` CANCELLED |
 | TC-GET-03 | Unknown id | Negative | None | 999999999 | **404**; `fields` is empty |
-| TC-GET-04 | Id is not a number | Negative | None | abc | **400**; names `id` (see finding F-01) |
+| TC-GET-04 | Id is not a number | Negative | None | abc | **400**; names `id` (see finding F-02) |
  
 ### Cancel a reservation: `POST /api/v2/reservations/{id}/cancellation`
  
@@ -273,6 +273,7 @@ defect.
 | ID | Details | Solution |
 | --- | --- | --- |
 | F-01 | v1 `POST` and `PUT` do not check for table conflicts, so v1 can still double-book a table. The API's own documentation lists this as a known limitation. | The conflict guarantee covers v2 bookings only. The risk stays until the booking app stops using v1. |
+| F-02 | A non-numeric id returns 400, but the OpenAPI contract lists only 200 and 404 for `GET /api/v2/reservations/{id}` | The contract is incomplete. The test checks the actual 400. |
  
 ## 11. Deliverables
  

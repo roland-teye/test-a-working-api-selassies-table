@@ -86,6 +86,15 @@ docker compose -f docker/docker-compose.yml up --build --exit-code-from tests
 
 To test another branch, tag or commit of the API, put `API_REF=branch-name` in front.
 
+## When the suite runs
+
+- On every push to this repository
+- On every push to the [API's repository](https://github.com/roland-teye/selassies-table), against that exact commit
+- Once a day, against the API's `main` branch
+- By hand, from the Actions tab, against any branch, tag or commit of the API
+
+Each run publishes `allure-report.html` under **Artifacts**.
+
 ## Tools
 
 | Tool | Used for |
